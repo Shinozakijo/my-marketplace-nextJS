@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import prisma from '@/../lib/prisma';
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/../lib/auth";
 
 interface ProductPreview {
   id: number;
@@ -8,6 +10,8 @@ interface ProductPreview {
 }
 
 export default async function ProductsPage() {
+    const session = await getServerSession(authOptions);
+    console.log(session);
     const products = await prisma.product.findMany({
         orderBy: { createdAt: 'asc' }
     });

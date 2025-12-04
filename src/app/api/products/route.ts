@@ -1,4 +1,6 @@
 import prisma from "@/../lib/prisma";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/../lib/auth";
 
 export async function GET() {
     const products = await prisma.product.findMany({
@@ -11,6 +13,10 @@ export async function GET() {
 
 export async function POST(req: Request) {
     try {
+        const session = await getServerSession(authOptions);
+        if (!session) {
+            return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 });
+        }
         const body = await req.json();
         const { title, description, price } = body;
         if (!title || price == null){

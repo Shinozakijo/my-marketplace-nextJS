@@ -15,6 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className='space-x-4 text-sm'>
               <Link href="/products" className="text-gray-600 hover:text-gray-900">Products</Link>
               <Link href="/about" className="text-gray-600 hover:text-gray-900">About Us</Link>
+              <Link href="/auth/login" className="text-gray-600 hover:text-gray-900">Log in</Link>
             </nav>
           </div>
         </header>
