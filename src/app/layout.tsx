@@ -1,5 +1,6 @@
 import './globals.css';
 import Link from 'next/link';
+import QueryProvider from './providers/QueryProvider';
 
 export const metadata = {
   title: 'My Marketplace',
@@ -19,9 +20,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
           </div>
         </header>
-        <main className="container mx-auto px-4 py-8">
-          {children}
-        </main>
+        <QueryProvider>
+          <main className="container mx-auto px-4 py-8">
+            {children}
+          </main>
+        </QueryProvider>
         <footer className="border-t mt-16">
           <div className="container mx-auto px-4 py-6 text-sm text-gray-500">
             © {new Date().getFullYear()} My Marketplace
